@@ -21,9 +21,12 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
+      # The site serves from the root of the custom domain in CNAME, not from
+      # /<repo>, so the base path must be empty. A non-empty BASE_PATH bakes
+      # `assets: "/site"` into the hydration bootstrap and 404s asset lookups.
       - run: npm run build
         env:
-          BASE_PATH: '/${{ github.event.repository.name }}'
+          BASE_PATH: ''
       - uses: actions/configure-pages@v4
       - uses: actions/upload-pages-artifact@v3
         with:
