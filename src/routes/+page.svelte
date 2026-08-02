@@ -1,80 +1,167 @@
-<div class="hero">
-	<div class="banner">
-		<h1 class="title t1">AI!!!!</h1>
-		<h1 class="title t2">PROJECTS!!!!</h1>
-		<h1 class="title t3">DEVELOPMENT!!!!</h1>
-	</div>
-	<p class="tagline">~ A playground for exploratory ideas and concepts ~</p>
-</div>
+<script>
+	import { base } from '$app/paths';
+	import { company } from '$lib/company.js';
 
-<div class="quote-section">
-	<div class="quote-box">
-		<p class="quote">"Real stupidity beats artificial intelligence every time."</p>
-		<p class="cite">— Hogfather</p>
-		<p class="response">Me: Porque No Los Dos?</p>
+	/**
+	 * Every row here is verified fact. Do not add a row that cannot be
+	 * substantiated on request — a claim that fails a check is worse than
+	 * a short table.
+	 */
+	const details = [
+		{ term: 'Legal name', value: company.legalName },
+		{ term: 'Business', value: 'Independent software company' },
+		{
+			term: 'What we build',
+			value: 'Software-as-a-service web applications, built and operated in-house'
+		},
+		{
+			term: 'How we build it',
+			value: 'AI-enabled development, across design, implementation, review and operation'
+		},
+		{ term: 'Contact', value: company.email, href: `mailto:${company.email}` }
+	];
+</script>
+
+<svelte:head>
+	<title>{company.legalName}</title>
+	<meta
+		name="description"
+		content="{company.legalName} is an independent software company. {company.summary}"
+	/>
+</svelte:head>
+
+<section class="hero">
+	<p class="label eyebrow">{company.legalName}</p>
+	<h1>{company.summary}</h1>
+	<div class="prose lede">
+		<p>
+			{company.legalName} is an independent software company. Instead of one product it builds and
+			operates a portfolio of them: web applications, each self-contained, each meant to keep
+			running without constant attention.
+		</p>
+		<p>
+			AI-enabled development is what makes that shape of business workable. It is used across the
+			whole of the work — design, implementation, review, and the day-to-day of operating the
+			products once they are live.
+		</p>
 	</div>
-</div>
+	<p class="onward">
+		<a href="{base}/what-we-do">How the portfolio works</a>
+	</p>
+</section>
+
+<section class="details" aria-labelledby="details-heading">
+	<h2 class="label" id="details-heading">Business details</h2>
+
+	<dl class="plate">
+		{#each details as row (row.term)}
+			<div class="row">
+				<dt class="label">{row.term}</dt>
+				<dd>
+					{#if row.href}
+						<a href={row.href}>{row.value}</a>
+					{:else}
+						{row.value}
+					{/if}
+				</dd>
+			</div>
+		{/each}
+	</dl>
+</section>
 
 <style>
 	.hero {
-		text-align: center;
-		padding: 2rem 0;
+		max-inline-size: var(--shell);
+		margin: 0 auto;
+		padding: clamp(2.5rem, 9vw, 6rem) var(--gutter) clamp(2.5rem, 6vw, 4rem);
 	}
 
-	.banner {
-		background: #000080;
-		border: 4px solid #c0c0c0;
-		padding: 1.5rem 2rem;
-		margin-bottom: 1.5rem;
+	.eyebrow {
+		margin-bottom: 1.4rem;
+		color: var(--patina);
 	}
 
-	.title {
-		font-family: 'Impact', 'Arial Black', sans-serif;
-		font-size: clamp(1.8rem, 10vw, 4rem);
-		margin: 0.3rem 0;
-		text-transform: uppercase;
-		letter-spacing: 0.05em;
+	h1 {
+		font-size: clamp(2.15rem, 6.2vw, 4.15rem);
+		font-weight: 640;
+		font-stretch: 84%;
+		letter-spacing: -0.03em;
+		line-height: 1.03;
+		max-inline-size: 20ch;
 	}
 
-	.t1 { color: #ff00ff; }
-	.t2 { color: #00ffff; }
-	.t3 { color: #ffff00; }
-
-	.tagline {
-		color: #00ff00;
-		font-size: 1.1rem;
-		letter-spacing: 0.1em;
-	}
-
-	.quote-section {
+	.lede {
 		margin-top: 2rem;
-		display: flex;
-		justify-content: center;
+		font-size: clamp(1.075rem, 1.6vw, 1.2rem);
+		color: var(--graphite);
 	}
 
-	.quote-box {
-		background: #000;
-		border: 2px solid #00ff00;
-		padding: 1.5rem;
-		max-width: 500px;
+	.onward {
+		margin-top: 2rem;
+		font-family: var(--utility);
+		font-weight: 500;
+		font-size: 0.78rem;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
 	}
 
-	.quote {
-		color: #fff;
-		font-style: italic;
-		margin: 0 0 0.5rem 0;
+	.onward a {
+		text-decoration: none;
+		border-bottom: 1px solid var(--edge);
+		padding-bottom: 0.25rem;
 	}
 
-	.cite {
-		color: #888;
-		font-size: 0.9rem;
-		margin: 0 0 1rem 0;
+	.onward a:hover {
+		border-bottom-color: var(--patina);
 	}
 
-	.response {
-		color: #00ff00;
+	.details {
+		max-inline-size: var(--shell);
+		margin: 0 auto;
+		padding: 0 var(--gutter);
+	}
+
+	.details > .label {
+		margin: 0 0 0.9rem;
+	}
+
+	.plate {
 		margin: 0;
-		font-family: 'Courier New', monospace;
-		text-align: center;
+		background: var(--plate);
+		border: 1px solid var(--edge);
+		border-radius: 2px;
+	}
+
+	.row {
+		display: grid;
+		grid-template-columns: 11rem 1fr;
+		gap: 0 2rem;
+		padding: 1.05rem 1.4rem;
+		border-top: 1px solid var(--edge-soft);
+	}
+
+	.row:first-child {
+		border-top: 0;
+	}
+
+	dt {
+		padding-top: 0.25rem;
+	}
+
+	dd {
+		margin: 0;
+		max-inline-size: 40rem;
+	}
+
+	@media (max-width: 40rem) {
+		.row {
+			grid-template-columns: 1fr;
+			gap: 0.3rem;
+			padding: 0.95rem 1.1rem;
+		}
+
+		dt {
+			padding-top: 0;
+		}
 	}
 </style>
