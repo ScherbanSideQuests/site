@@ -11,5 +11,5 @@ export const company = {
 	shortName: 'Alberich Labs',
 	/** Christopher's own description of the business, grammar-corrected only. */
 	summary: 'Running a portfolio of SaaS products using AI-enabled development.',
-	email: 'hello@alberichlabs.com'
+	email: 'ops@alberichlabs.com'
 };
